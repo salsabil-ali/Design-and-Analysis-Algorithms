@@ -8,7 +8,7 @@ public class Main {
 
         KillingSquare ks = new KillingSquare();
 
-        int[][] result = ks.breakAllSquares(5);
+        int[][] result = ks.breakAllSquares(4);
 
         System.out.println("Minimum removals: " + result.length);
 

@@ -13,6 +13,7 @@
 - **Mina Faleh Aziz** — ID: 2301028 (Bylaw: UG2023)
 - **John Hany Hanna** — ID: 2300282 (Bylaw: UG2023)
 - **Youssef Amir Youssef** — ID: 2300489 (Bylaw: UG2023)
+- **Abdelrahman Essam Fahmy** — ID: 2200251 (Bylaw: UG2018)
 
 ---
 
@@ -30,7 +31,7 @@ This repository contains all the tasks implemented using their required algorith
 | **Task 2** | Domino Tiling | Brute Force | Completed |
 | **Task 3** | Security Switches | Decrease and Conquer | Completed |
 | **Task 4** | Point Coloring | Iterative Improvement | Completed |
-| **Task 5** | King Arthur's Round Table | Dynamic Programming | Pending |
+| **Task 5** | King Arthur's Round Table | Dynamic Programming | Completed |
 | **Task 6** | Killing Squares | Dynamic Programming | Pending |
 | **Task 7** | Poisoned Wine | Divide and Conquer | Completed |
 | **Task 8** | Colored Tromino Tiling | Divide and Conquer | Completed |

@@ -3,12 +3,12 @@ package task8;
 import java.util.Arrays;
 
 public class Main {
-    
+
     public static void main(String[] args) {
 
         KillingSquare ks = new KillingSquare();
 
-        int[][] result = ks.breakAllSquares(2);
+        int[][] result = ks.breakAllSquares(5);
 
         System.out.println("Minimum removals: " + result.length);
 

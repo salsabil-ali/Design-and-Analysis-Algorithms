@@ -1,32 +1,32 @@
 package task8;
 
-
 import java.util.Arrays;
+import java.util.HashMap;
 
 public class KillingSquare {
 
     private int n;
-    private int[] masks;
-    private int[] dp;
-    private int[] choice;
-    private int FULL;
+    private int T;
+    private int S;
+
+    private boolean[][] breaks;
+
+    private HashMap<String, Integer> dp;
+    private HashMap<String, Integer> choice;
 
     public int[][] breakAllSquares(int n) {
 
         this.n = n;
 
-        int T = 2 * n * (n + 1);
-        int S = n * (n + 1) * (2 * n + 1) / 6;
+        T = 2 * n * (n + 1);
+        S = n * (n + 1) * (2 * n + 1) / 6;
 
-        FULL = (1 << S) - 1;
+        breaks = new boolean[T][S];
 
-        masks = new int[T];
-        dp = new int[1 << S];
-        choice = new int[1 << S];
+        dp = new HashMap<>();
+        choice = new HashMap<>();
 
-        Arrays.fill(dp, -1);
-
-        // Calculate which squares each toothpick breaks
+        // Determine which squares each toothpick breaks
         int s = 0;
 
         for (int k = 1; k <= n; k++) {
@@ -35,16 +35,19 @@ public class KillingSquare {
 
                     for (int j = 0; j < k; j++) {
 
-                        // Top and bottom boundaries
-                        masks[r * n + c + j] |= (1 << s);
-                        masks[(r + k) * n + c + j] |= (1 << s);
+                        // Top boundary
+                        breaks[r * n + c + j][s] = true;
 
-                        // Left and right boundaries
-                        masks[n * (n + 1) + (r + j) * (n + 1) + c]
-                                |= (1 << s);
+                        // Bottom boundary
+                        breaks[(r + k) * n + c + j][s] = true;
 
-                        masks[n * (n + 1) + (r + j) * (n + 1) + c + k]
-                                |= (1 << s);
+                        // Left boundary
+                        breaks[n * (n + 1)
+                                + (r + j) * (n + 1) + c][s] = true;
+
+                        // Right boundary
+                        breaks[n * (n + 1)
+                                + (r + j) * (n + 1) + c + k][s] = true;
                     }
 
                     s++;
@@ -52,55 +55,88 @@ public class KillingSquare {
             }
         }
 
-        // Find minimum number of removals
-        int minimum = solve(0);
+        // Initially, all squares are intact
+        boolean[] broken = new boolean[S];
+
+        int minimum = solve(broken);
 
         // Reconstruct the optimal solution
         int[][] removedToothpicks = new int[minimum][2];
 
-        int mask = 0;
-
         for (int i = 0; i < minimum; i++) {
-            int t = choice[mask];
+
+            String state = Arrays.toString(broken);
+
+            int t = choice.get(state);
 
             removedToothpicks[i] = getCoordinates(t);
-            mask |= masks[t];
+
+            for (int j = 0; j < S; j++) {
+                if (breaks[t][j]) {
+                    broken[j] = true;
+                }
+            }
         }
 
         return removedToothpicks;
     }
 
-    private int solve(int mask) {
+    private int solve(boolean[] broken) {
 
-        if (mask == FULL) {
+        int square = firstIntactSquare(broken);
+
+        // Base case: all squares are broken
+        if (square == -1) {
             return 0;
         }
 
-        if (dp[mask] != -1) {
-            return dp[mask];
+        String state = Arrays.toString(broken);
+
+        // Memoization
+        if (dp.containsKey(state)) {
+            return dp.get(state);
         }
 
-        int minimum = Integer.MAX_VALUE;
+        int minimum = T + 1;
 
-        for (int t = 0; t < masks.length; t++) {
+        for (int t = 0; t < T; t++) {
 
-            int newMask = mask | masks[t];
-
-            if (newMask == mask) {
+            // Only consider toothpicks of the intact square
+            if (!breaks[t][square]) {
                 continue;
             }
 
-            int cost = 1 + solve(newMask);
+            boolean[] next = broken.clone();
+
+            // Break all squares affected by this toothpick
+            for (int s = 0; s < S; s++) {
+                if (breaks[t][s]) {
+                    next[s] = true;
+                }
+            }
+
+            int cost = 1 + solve(next);
 
             if (cost < minimum) {
                 minimum = cost;
-                choice[mask] = t;
+                choice.put(state, t);
             }
         }
 
-        dp[mask] = minimum;
+        dp.put(state, minimum);
 
         return minimum;
+    }
+
+    private int firstIntactSquare(boolean[] broken) {
+
+        for (int s = 0; s < S; s++) {
+            if (!broken[s]) {
+                return s;
+            }
+        }
+
+        return -1;
     }
 
     private int[] getCoordinates(int t) {
@@ -121,5 +157,4 @@ public class KillingSquare {
             2 * (t % (n + 1))
         };
     }
-
 }

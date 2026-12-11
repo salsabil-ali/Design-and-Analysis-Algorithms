@@ -7,11 +7,13 @@
 ---
 
 ## 👥 Team Members & Student Information
+
 - **Salsabil Ali Mahmoud** — ID: 2300127 (Bylaw: UG2023)
 - **Omar Mohamed Mohey Eldin** — ID: 2200093 (Bylaw: UG2018)
 - **Malak Ehab Mohammed** — ID: 2300620 (Bylaw: UG2023)
 - **Mina Faleh Aziz** — ID: 2301028 (Bylaw: UG2023)
 - **John Hany Hanna** — ID: 2300282 (Bylaw: UG2023)
+- **Nour Khaled Mohy** — ID: 2300949 (Bylaw: UG2023)
 - **Youssef Amir Youssef** — ID: 2300489 (Bylaw: UG2023)
 
 ---
@@ -31,7 +33,7 @@ This repository contains all the tasks implemented using their required algorith
 | **Task 3** | Security Switches | Decrease and Conquer | Completed |
 | **Task 4** | Point Coloring | Iterative Improvement | Completed |
 | **Task 5** | King Arthur's Round Table | Dynamic Programming | Pending |
-| **Task 6** | Killing Squares | Dynamic Programming | Pending |
+| **Task 6** | Killing Squares | Dynamic Programming | Completed |
 | **Task 7** | Poisoned Wine | Divide and Conquer | Completed |
 | **Task 8** | Colored Tromino Tiling | Divide and Conquer | Completed |
 

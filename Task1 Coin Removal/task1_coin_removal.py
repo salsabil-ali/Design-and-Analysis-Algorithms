@@ -68,6 +68,7 @@ def run(row):
 
 
 if __name__ == "__main__":
+        #cd "Task1 Coin Removal"
         # usage: python task1_coin_removal.py HTHHT   (or H T H H T)   or   -f task1_inputs.txt (many rows)
     args = sys.argv[1:]
     if args[:1] == ["-f"]:

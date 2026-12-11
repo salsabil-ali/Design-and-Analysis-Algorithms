@@ -1,4 +1,4 @@
-package task8;
+package task6;
 
 import java.util.Arrays;
 import java.util.HashMap;

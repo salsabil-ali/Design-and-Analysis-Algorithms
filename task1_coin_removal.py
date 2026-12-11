@@ -68,12 +68,13 @@ def run(row):
 
 
 if __name__ == "__main__":
-    # usage: python task1_coin_removal.py HTHHT HHH      or      -f tests/task1_inputs.txt
+        # usage: python task1_coin_removal.py HTHHT   (or H T H H T)   or   -f task1_inputs.txt (many rows)
     args = sys.argv[1:]
     if args[:1] == ["-f"]:
         with open(args[1]) as f:
             rows = [l.strip() for l in f if l.strip() and not l.startswith("#")]
     else:
-        rows = args or ["HTHHT"]
+        # all arguments form ONE row, so both "HTHHT" and "H T H H T" work
+        rows = ["".join(args).replace(",", "")] if args else ["HTHHT"]
     for r in rows:
         run(r.upper())

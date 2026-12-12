@@ -21,7 +21,7 @@
 
 ## 🎥 Presentation & Demo Video
 
-- **Recorded Presentation & Demo Link:** [Insert YouTube / Google Drive Link Here] _(Maximum duration: 20 minutes)_
+- **Recorded Presentation & Demo Link:** [https://drive.google.com/drive/u/1/folders/1ojJIGbhWJ-EivOD7vDpeLP_F7pM6VWoo] _(Duration: 20 minutes)_
 
 ---
 
